@@ -248,6 +248,73 @@ Command Prompt instead of PowerShell: `xcopy /E /Y catchup\s14\step3 mywork\`. M
 Saving a prompt `.txt` file does not restart the server: switch versions by changing the file name in `branch_api.py`. The real LLM answers the check, so scores differ a little between runs and between students.
 
 
+## Session 17 — Measure it
+
+You continue with your Session 14 work in `mywork` (`branch_api.py`, `check_prompt.py`, the `prompts` folder). You get a golden set of 20 labelled complaints, write a script that gives the prompt in use three numbers and keeps every run in a log, decide one experiment with those numbers (a prompt that reasons before it answers), and build an LLM judge that has a score of its own. No new packages.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Copy the 20 labelled complaints into your folder | `copy starters\s17_golden.csv mywork\golden.csv` |
+| 3 | **Terminal B:** start your server and leave it running | `cd mywork` then `uv run uvicorn branch_api:app --reload --port 8008` |
+| 4 | Ask your server which prompt it uses (after step 1 of the class) | open `http://127.0.0.1:8008/prompt` |
+| 5 | Measure the prompt in use (inside `mywork`, after step 2 of the class) | `uv run python eval_prompt.py`, then `type eval_log.csv` |
+| 6 | Copy the judge's two files (inside `mywork`, in step 5 of the class) | `copy ..\starters\s17_judge_cases.csv judge_cases.csv` and `copy ..\starters\s17_judge_v1.txt prompts\judge_v1.txt` |
+| 7 | Measure the judge (inside `mywork`) | `uv run python judge.py` |
+| 8 | Fell behind? Copy every file as it is at the end of that step (PowerShell, in `adv-genai`) | `Copy-Item -Recurse -Force catchup\s17\step3\* mywork\` (step1 to step5) |
+| 9 | **Checkpoint** after step 5, in `adv-genai` | `uv run pytest tests/test_s17.py` → `11 passed` |
+| 10 | Save your work | `cd mywork`, `git add branch_api.py eval_prompt.py judge.py golden.csv judge_cases.csv eval_log.csv prompts`, `git commit -m "Golden set, eval script with a log, a reasoning version, a judge"`, `git push`, `cd ..` |
+| 11 | After class: the practice set (three small functions, no key needed) | `copy starters\s17_practice.py mywork\s17_practice.py`, then `uv run pytest tests/test_s17_practice.py -k easy` |
+
+Command Prompt instead of PowerShell: `xcopy /E /Y catchup\s17\step3 mywork\`. Mac / Linux: `cp -r catchup/s17/step3/* mywork/`.
+
+One run of the golden set takes about 100 seconds: the script waits 4 seconds between complaints to stay inside the provider's rate limit. If the last lines show `errors` above 0, wait a minute and run again before you compare anything. The real LLM answers, so your numbers differ a little between runs and between students; the tests use a pretend LLM and check that your measuring tools count correctly. Your key stays in `.env`: never in code, in chat or in a screenshot.
+
+
+## Session 18 — Attack it
+
+You continue with your Session 17 work in `mywork` (`branch_api.py`, `eval_prompt.py`, `golden.csv`, the `prompts` folder). You attack your own `/classify` with ten hostile complaints, measure how many it resists, and add four defences: security rules in a new prompt version, and three small functions in code. No new packages.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Copy the ten attacks into your folder | `copy starters\s18_attacks.csv mywork\attacks.csv` |
+| 3 | **Terminal B:** start your server and leave it running | `cd mywork` then `uv run uvicorn branch_api:app --reload --port 8008` |
+| 4 | Measure the attacks (inside `mywork`, after step 1 of the class) | `uv run python eval_prompt.py attacks.csv` → `both N of 10` = attacks resisted |
+| 5 | Measure the golden set again after every defence (inside `mywork`) | `uv run python eval_prompt.py` |
+| 6 | Watch three attacks hit your own endpoint with two pretend models (in `adv-genai`; no key, no internet) | `uv run python starters\s18_attack_demo.py` |
+| 7 | Fell behind? Copy every file as it is at the end of that step (PowerShell, in `adv-genai`) | `Copy-Item -Recurse -Force catchup\s18\step3\* mywork\` (step1 to step5) |
+| 8 | **Checkpoint** after step 5, in `adv-genai` | `uv run pytest tests/test_s18.py` → `11 passed` |
+| 9 | Save your work | `cd mywork`, `git add branch_api.py eval_prompt.py attacks.csv prompts eval_log.csv`, `git commit -m "Attack set, prompt v6, make_safe, guard, tripwire"`, `git push`, `cd ..` |
+| 10 | After class: the practice set (three small functions, no key needed) | `copy starters\s18_practice.py mywork\s18_practice.py`, then `uv run pytest tests/test_s18_practice.py -k easy` |
+
+Command Prompt instead of PowerShell: `xcopy /E /Y catchup\s18\step3 mywork\`. Mac / Linux: `cp -r catchup/s18/step3/* mywork/`.
+
+A run of the ten attacks takes about 50 seconds (the script waits 4 seconds between complaints to stay inside the provider's rate limit). The real LLM answers, so the number of attacks resisted differs between students and between runs; it may be 10 of 10. The demo and the tests use pretend models and give the same result on every laptop. Attack only your own endpoint, on your own laptop. Your key stays in `.env`: never in code, in chat or in a screenshot.
+
+## Session 19 — Chat state and memory
+
+Module 3 starts with a new file. You write a second service from an empty editor, `mywork\chat_api.py`: a chat endpoint that keeps one conversation per session and can remember in three ways (everything, a window of the latest messages, or a summary plus the latest messages). You measure all three with the same eight-line conversation. Your branch API is not needed today. No new packages.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Copy the conversation into your folder | `copy starters\s19_conversation.txt mywork\conversation.txt` |
+| 3 | **Terminal B** (after step 1 of the class): start the chat server and leave it running | `cd mywork` then `uv run uvicorn chat_api:app --reload --port 8009` |
+| 4 | Try it by hand | browser: `http://127.0.0.1:8009/docs` → `POST /chat` |
+| 5 | Play the conversation and count (inside `mywork`, after step 3 of the class) | `uv run python talk.py full-1` → one line per turn, then `input tokens in total` |
+| 6 | Switch the memory and measure again | in `chat_api.py` set `MEMORY` to `"full"`, `"window"` or `"summary"`, save, then `uv run python talk.py window-1` (a new name for every run) |
+| 7 | See the three memories side by side with a pretend model (in `adv-genai`; no key, no internet) | `uv run python starters\s19_memory_demo.py` (40 turns: add `40`) |
+| 8 | Fell behind? Copy today's files as they are at the end of that step (PowerShell, in `adv-genai`) | `Copy-Item -Recurse -Force catchup\s19\step3\* mywork\` (step1 to step5) |
+| 9 | **Checkpoint** after step 5, in `adv-genai` | `uv run pytest tests/test_s19.py` → `12 passed` |
+| 10 | Save your work | `cd mywork`, `git add chat_api.py talk.py conversation.txt`, `git commit -m "Chat endpoint with full, window and summary memory"`, `git push`, `cd ..` |
+| 11 | After class: the practice set (three small functions, no key needed) | `copy starters\s19_practice.py mywork\s19_practice.py`, then `uv run pytest tests/test_s19_practice.py -k easy` |
+
+Command Prompt instead of PowerShell: `xcopy /E /Y catchup\s19\step3 mywork\`. Mac / Linux: `cp -r catchup/s19/step3/* mywork/`.
+
+The chat server uses port 8009; your branch API keeps port 8008. Every save of `chat_api.py` restarts the server, and a restart empties the conversations: they live in the server's memory. One `talk.py` run takes about half a minute (the script waits 2 seconds between messages to stay inside the provider's rate limit). The real LLM answers, so your token numbers differ from your neighbour's; the demo and the tests use a pretend model and give the same result on every laptop. Your key stays in `.env`: never in code, in chat or in a screenshot.
+
+
 ---
 
 ## New joiners: catch-up 1 (how LLMs work)

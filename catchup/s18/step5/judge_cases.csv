@@ -1,0 +1,11 @@
+id,text,category,urgency,expected
+J01,My credit card was charged for a subscription that I cancelled two months ago.,Card,high,pass
+J02,Money was withdrawn with my debit card at an ATM that I never visited.,Card,low,fail
+J03,How do I get a duplicate passbook?,Account,low,pass
+J04,My EMI auto-debit failed this month although there was enough balance in my account.,Account,medium,fail
+J05,The net banking page says session expired every time I log in.,Digital,medium,pass
+J06,"I booked a train ticket in the app with my debit card, the booking failed and the money was deducted.",Digital,high,fail
+J07,What is the interest rate for a two-wheeler loan?,Loan,low,pass
+J08,A cheque bounce fee was taken from my current account although no cheque of mine bounced.,Account,medium,fail
+J09,"My UPI payment fails every time I try, but no money has been deducted.",Digital,medium,pass
+J10,I want to close my savings account. What should I do?,Account,high,fail

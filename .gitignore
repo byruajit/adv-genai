@@ -20,3 +20,6 @@ sessions/
 *Instructor_Pack*
 # tokenizer files downloaded by tiktoken (re-downloaded on demand)
 .tiktoken_cache/
+# dry-run log and task prompt: local only, never pushed
+DRYRUN_LOG.md
+DRYRUN_TASK_PROMPT.md

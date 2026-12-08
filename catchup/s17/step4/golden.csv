@@ -1,0 +1,21 @@
+id,text,category,urgency
+G01,"The ATM at Ameerpet did not give cash but Rs 8,000 was debited from my account.",Card,high
+G02,I want to increase the limit on my credit card. What is the process?,Card,low
+G03,My new debit card has not arrived even after three weeks.,Card,medium
+G04,I paid my electricity bill on the website with my credit card and the amount was charged twice.,Card,high
+G05,I forgot my debit card PIN. How do I set a new one?,Card,low
+G06,My home loan EMI was deducted twice this month.,Loan,high
+G07,I closed my personal loan last month but I have still not received the closure letter.,Loan,medium
+G08,"Can I pay off a part of my car loan early, and is there a charge for it?",Loan,low
+G09,The interest rate on my home loan was increased and nobody informed me.,Loan,medium
+G10,I applied for an education loan fifteen days ago and nobody has told me the status.,Loan,medium
+G11,"Rs 12,000 has disappeared from my savings account and I did not make any transaction.",Account,high
+G12,My account has been frozen for KYC and I cannot withdraw my own salary.,Account,high
+G13,The address in my passbook is still the old one even after I submitted the change form.,Account,medium
+G14,What is the minimum balance for a current account?,Account,low
+G15,I deposited a cheque eight days ago and it has still not been credited.,Account,medium
+G16,The OTP for net banking login never arrives on my phone.,Digital,medium
+G17,The mobile app crashes as soon as I open the fund transfer page.,Digital,medium
+G18,How do I register for net banking?,Digital,low
+G19,"I sent Rs 5,000 by UPI, the money left my account, but the other person did not receive it.",Digital,high
+G20,The website shows an error when I try to update my email address.,Digital,medium

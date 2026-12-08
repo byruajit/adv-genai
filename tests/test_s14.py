@@ -120,7 +120,8 @@ def test_step5_version_4_has_examples(api):
     text = path.read_text(encoding="utf-8")
     assert "<examples>" in text and "</examples>" in text, "put the examples between <examples> tags"
     assert text.count('"category"') >= 4, "v4 should hold at least three worked examples, each with its JSON answer"
-    assert Path(api.PROMPT_FILE).name == "classify_v4.txt", "PROMPT_FILE should point to classify_v4.txt at the end"
+    version = int(Path(api.PROMPT_FILE).stem.split("_v")[-1])        # classify_v4.txt -> 4
+    assert version >= 4, "PROMPT_FILE should point to classify_v4.txt at the end (a later version, from Session 17 on, is fine)"
 
 
 def test_step5_examples_are_not_the_test_cases():
