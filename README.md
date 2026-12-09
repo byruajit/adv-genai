@@ -315,6 +315,28 @@ Command Prompt instead of PowerShell: `xcopy /E /Y catchup\s19\step3 mywork\`. M
 The chat server uses port 8009; your branch API keeps port 8008. Every save of `chat_api.py` restarts the server, and a restart empties the conversations: they live in the server's memory. One `talk.py` run takes about half a minute (the script waits 2 seconds between messages to stay inside the provider's rate limit). The real LLM answers, so your token numbers differ from your neighbour's; the demo and the tests use a pretend model and give the same result on every laptop. Your key stays in `.env`: never in code, in chat or in a screenshot.
 
 
+## Session 20 — Function calling
+
+Your chat endpoint learns to ask for a fact it does not have. You write a second file from an empty editor, `mywork\bank_tools.py` (the bank's loan records and two plain functions), and in `mywork\chat_api.py` from Session 19 you describe those functions to the model, run the one it asks for, and send the result back in a second call. One round trip, built by hand, with no framework. Your branch API is not needed today. No new packages.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | In `mywork\chat_api.py` set the memory for today | `MEMORY = "full"` |
+| 3 | **Terminal B**: start the chat server and leave it running | `cd mywork` then `uv run uvicorn chat_api:app --reload --port 8009` |
+| 4 | Try it by hand (a new `session_id` for every try) | browser: `http://127.0.0.1:8009/docs` → `POST /chat` |
+| 5 | Run the bank's functions alone (inside `mywork`, after step 1 of the class) | `uv run python bank_tools.py` |
+| 6 | See every call of a round trip with a pretend model (in `adv-genai`; no key, no internet; after step 3 of the class) | `uv run python starters\s20_tool_demo.py` |
+| 7 | Fell behind? Copy today's files as they are at the end of that step (PowerShell, in `adv-genai`) | `Copy-Item -Recurse -Force catchup\s20\step3\* mywork\` (step1 to step5) |
+| 8 | **Checkpoint** after step 5, in `adv-genai` | `uv run pytest tests/test_s20.py` → `12 passed` |
+| 9 | Save your work | `cd mywork`, `git add chat_api.py bank_tools.py`, `git commit -m "Function calling: one bounded tool round trip"`, `git push`, `cd ..` |
+| 10 | After class: the practice set (three small functions, no key needed) | `copy starters\s20_practice.py mywork\s20_practice.py`, then `uv run pytest tests/test_s20_practice.py -k easy` |
+
+Command Prompt instead of PowerShell: `xcopy /E /Y catchup\s20\step3 mywork\`. Mac / Linux: `cp -r catchup/s20/step3/* mywork/`.
+
+No working `chat_api.py` from Session 19? Copy `catchup\s20\step1`: it holds the Session 19 file and today's first file. The model never runs your function: it sends back a request (a name and arguments), and your code runs it. One answer that needs a tool costs two calls to the model. The real LLM decides for itself whether to ask for a tool, so use a new `session_id` for every try; the demo and the tests use a pretend model and give the same result on every laptop. `tests/test_s19.py` still passes with today's file (the `git pull` brings a small change to it). Your key stays in `.env`: never in code, in chat or in a screenshot.
+
+
 ---
 
 ## New joiners: catch-up 1 (how LLMs work)
@@ -328,6 +350,24 @@ uv run python starters/nj1_demos.py tokens
 ```
 
 The other demos are `temperature`, `forget`, `remember`, `chat`, `cutoff`, `errors` and `model`. Each one is explained in the session; `starters/nj1_demos.py` lists them at the top.
+
+## New joiners: catch-up 2 (Python, part 1)
+
+For students who have not done Sessions 3 to 5. You type one small program from an empty file, `mywork\nj2_counter.py` (the loan counter of Setu Bank), and rewrite it in seven steps: values and names, decisions, dicts with a list and a loop, functions, errors, a class, and two files with an import and a setting. No key is needed and nothing is installed.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get the files (in the `adv-genai` folder) | `git pull` |
+| 2 | Create your file and open it | `code mywork\nj2_counter.py` |
+| 3 | Run it after every change | `uv run python mywork\nj2_counter.py` |
+| 4 | Check one step at a time | `uv run pytest tests/test_nj2.py -k step1` (then `step2` ... `step7`) |
+| 5 | Fell behind? Copy the file as it is at the end of that step | `copy catchup\nj2\step3\nj2_counter.py mywork\nj2_counter.py` (step1 to step6) · step 7 has two files: `Copy-Item -Force catchup\nj2\step7\* mywork\` |
+| 6 | **Checkpoint** after step 7 | `uv run pytest tests/test_nj2.py` → `12 passed` |
+| 7 | Save your work | `cd mywork`, `git add nj2_counter.py nj2_report.py`, `git commit -m "New-joiner catch-up 2: the loan counter"`, `git push`, `cd ..` |
+
+Mac / Linux: `cp catchup/nj2/step3/nj2_counter.py mywork/nj2_counter.py`, and `/` instead of `\` in paths.
+
+After a catch-up copy the tests of the later steps fail: that is correct, the copy is the file at the end of that step. Afterwards, do the four labs of Sessions 3, 4, 4b and 5 (the tables further up this page), one a day: `clean_text.py`, `loan_rules.py`, `bank.py` (check it with `uv run pytest tests/test_s04b.py -k build` → `6 passed`) and the `loanapp` package. Your key stays in `.env`: never in code, in chat or in a screenshot.
 
 ## Git and your work repository (`mywork`)
 
@@ -395,6 +435,8 @@ tests/test_s04b_practice.py       Session 4b practice: reads mywork/s04b_practic
 starters/s04b_practice.py         Session 4b practice starter: copy to mywork/s04b_practice.py
 tests/test_s05.py                 Session 5 checkpoint: reads the package mywork/loanapp (10 tests)
 starters/s05_loanapp/             Session 5 starter folder: copy to mywork/loanapp
+tests/test_nj2.py                 New-joiner catch-up 2 checkpoint: reads mywork/nj2_counter.py and nj2_report.py (12 tests; -k step1 ... step7)
+catchup/nj2/                      New-joiner catch-up 2: the file at the end of each step (step1 ... step7)
 tools/head_office.py              Sessions 6-7 practice API ("the head office"): uv run python tools/head_office.py  (S7: add --slow 1)
 tests/test_s06.py                 Session 6 checkpoint: reads mywork/head_office_client.py (8 tests; -k step1 ... step5)
 catchup/s06/step1.py ... step5.py Session 6 catch-up files: the whole file at the end of each step

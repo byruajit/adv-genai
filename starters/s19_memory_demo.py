@@ -53,7 +53,7 @@ async def create(**kwargs):
             content = "I am sorry, I do not have your loan details in this conversation."
     else:
         content = "Here is a short answer about: " + " ".join(question.split()[:6]) + " ..."
-    return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))], usage=SimpleNamespace(prompt_tokens=words))
+    return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content, tool_calls=None))], usage=SimpleNamespace(prompt_tokens=words))
 
 
 chat_api.client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))

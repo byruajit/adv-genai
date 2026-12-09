@@ -35,14 +35,14 @@ This file says what is planned and what is built. `BUILD_LOG.md` says what each 
 | 15 | S11 | 1 | Multi-provider calls | yes |  | yes |  |
 | 16 | S12 | 1 | Local and open-weight models | yes |  | yes |  |
 | 17 | S13 | 1 | Structured output: the /classify endpoint | yes |  | yes |  |
-| 18 | S8b | 0 | An agent behind your API (CrewAI crew served by FastAPI) | yes | yes, 30 Nov |  | Taught after S13 |
+| 18 | S8b | 0 | An agent behind your API (CrewAI crew served by FastAPI) | yes | yes, 30 Nov | yes | Taught after S13 |
 | 19 | CP1 | 0+1 | Checkpoint project: Complaint Desk | yes |  |  | Taught in class time. Brief to be adjusted for its position after S13 and S8b |
 | 20 | S14 | 2 | Prompts that hold up | yes |  |  | Corrections of 6 Dec in `instructor\S14\S14_script_corrections.md` applied to the teaching script on 7 Dec 2026 (changes 1, 2, 4, 5, 6, 7; change 3 asks for no change). Source: `instructor\_build\examples_s14\script.md` |
 | 21 | S17 | 2 | Measure it: golden set, scoring, LLM judge | yes, 6 Dec 2026 |  |  | Needed for Wed 9 Dec 2026 |
 | 22 | S18 | 2 | Attack it: prompt injection, defences, output guard | yes, 6 Dec 2026 |  |  |  |
 | 23 | S19 | 3 | Chat state and memory | yes, 7 Dec 2026 |  |  |  |
-| 24 | S20 | 3 | Function calling |  |  |  |  |
-| 25 | NJ2 | extra | New-joiner catch-up 2: Python, part 1 (S3 to S5) |  |  |  | Outside the 75 |
+| 24 | S20 | 3 | Function calling | yes, 8 Dec 2026 |  |  |  |
+| 25 | NJ2 | extra | New-joiner catch-up 2: Python, part 1 (S3 to S5) | yes, 9 Dec 2026 |  |  | Outside the 75 |
 | 26 | NJ3 | extra | New-joiner catch-up 3: Python, part 2 (S6 to S8) |  |  |  | Outside the 75 |
 | 27 | S20b | 3 | Function calling II: the tool loop by hand |  |  |  |  |
 | 28 | S21 | 3 | LangChain |  |  |  | Earlier-format folder in genai-agents-course |

@@ -66,7 +66,7 @@ class Pretend:
             raise APIConnectionError(request=None)
         self.calls.append([dict(m) for m in kwargs["messages"]])
         content = f"answer {len(self.calls)}"
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))], usage=SimpleNamespace(prompt_tokens=100))
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content, tool_calls=None))], usage=SimpleNamespace(prompt_tokens=100))
 
     def say(self, message, session_id="s1", expect=200):
         response = self.http.post("/chat", json={"session_id": session_id, "message": message})
